@@ -712,3 +712,199 @@ height: 335px;
     font-size: 25px;
   }
 }
+
+
+/* Las imágenes nunca más anchas que la pantalla
+   (si no, el móvil reduce toda la página y las letras se ven más pequeñas) */
+.sectionImage {
+  max-width: 100%;
+  height: auto;
+}
+
+/* El nombre del header no puede medir 400px en móvil:
+   se sale de la pantalla y deja una franja blanca a la derecha */
+.header .profile__name {
+  width: auto;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   PROJECT · TABLET: a partir de 768px
+   Todo va dentro de .projectMain para que no afecte a about.
+   No cambia tamaños de letra, solo posiciones.
+   ========================================================= */
+@media (min-width: 768px) {
+
+  /* Textos a todo el ancho (quita el margen derecho de 100px) */
+  .projectMain .section {
+    margin-right: 0px;
+  }
+
+  /* Pie de foto del mismo ancho que la foto (335px),
+     para que quede alineado debajo de ella */
+  .projectMain .sectionFoto1 > p:first-of-type,
+  .projectMain .sectionFoto2 > p:first-of-type,
+  .projectMain .sectionFoto3 > p:first-of-type,
+  .projectMain .sectionFoto4 > p:first-of-type,
+  .projectMain .sectionFoto5 > p:first-of-type,
+  .projectMain .sectionFoto6 > p:first-of-type {
+    width: 335px;
+  }
+
+  /* Foto 1: centrada, con el pie centrado */
+  .projectMain .sectionFoto1 {
+    align-items: center;
+  }
+
+  .projectMain .sectionFoto1 > p:first-of-type {
+    text-align: center;
+  }
+
+  /* Foto 3: a la derecha; el texto largo de debajo vuelve a la izquierda */
+  .projectMain .sectionFoto3 {
+    align-items: flex-end;
+  }
+
+  .projectMain .sectionFoto3__Description {
+    align-self: stretch;
+  }
+
+  /* Foto 5: centrada */
+  .projectMain .sectionFoto5 {
+    align-items: center;
+  }
+
+  /* Fotos 2, 4 y 6 ya están a la izquierda */
+
+  /* Proyectos: texto a la izquierda, imagen a la derecha
+     (igual que el index en tablet) */
+  .projectMain .section:has(> .sectionImage) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .projectMain .section:has(> .sectionImage) > div {
+    flex: 1;
+  }
+
+  .projectMain .sectionImage {
+    width: 40%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    padding: 0px;
+  }
+}
+
+
+/* =========================================================
+   PROJECT · PC: a partir de 1024px
+   (se suma a lo de tablet; todo dentro de .projectMain)
+   No cambia tamaños de letra, solo posiciones y tamaño de fotos.
+   ========================================================= */
+@media (min-width: 1024px) {
+
+  /* ---------- FOTOS DE ITALIA ----------
+     Cada foto ocupa un % del ancho y su pie de foto el mismo %,
+     para que quede alineado debajo. La altura se adapta sola. */
+  .projectMain .Foto1,
+  .projectMain .Foto2,
+  .projectMain .Foto3,
+  .projectMain .Foto4,
+  .projectMain .Foto5,
+  .projectMain .Foto6 {
+    height: auto;
+  }
+
+  /* Foto 1: centrada */
+  .projectMain .Foto1,
+  .projectMain .sectionFoto1 > p:first-of-type {
+    width: 60%;
+  }
+
+  /* Foto 2: a la izquierda */
+  .projectMain .Foto2,
+  .projectMain .sectionFoto2 > p:first-of-type {
+    width: 75%;
+  }
+
+  /* Foto 3: a la derecha */
+  .projectMain .Foto3,
+  .projectMain .sectionFoto3 > p:first-of-type {
+    width: 83%;
+  }
+
+  /* Foto 4 y 6: a todo el ancho */
+  .projectMain .Foto4,
+  .projectMain .sectionFoto4 > p:first-of-type,
+  .projectMain .Foto6,
+  .projectMain .sectionFoto6 > p:first-of-type {
+    width: 100%;
+  }
+
+  /* Foto 5: centrada */
+  .projectMain .Foto5,
+  .projectMain .sectionFoto5 > p:first-of-type {
+    width: 78%;
+  }
+
+  /* ---------- PROYECTOS EN 3 COLUMNAS ----------
+     El main pasa a ser una rejilla de 3 columnas:
+     todo ocupa el ancho completo menos los 3 proyectos */
+  .projectMain {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 40px;
+  }
+
+  .projectMain > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Cada proyecto ocupa 1 columna; display flex + flex 1
+     hacen que las 3 tengan el mismo alto */
+  .projectMain > section:has(.sectionImage) {
+    grid-column: span 1;
+    display: flex;
+  }
+
+  .projectMain > section:has(.sectionImage) > .section {
+    flex: 1;
+  }
+
+  /* Se ocultan las líneas grises entre "More projects" y los proyectos:
+     las sustituye la línea de color de cada columna */
+  .projectMain > section:has(.sectionMiniTitle2) + hr,
+  .projectMain > section:has(.sectionImage) + hr {
+    display: none;
+  }
+
+  /* Texto arriba, imagen debajo, con línea de color encima */
+  .projectMain .section:has(> .sectionImage) {
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 0px;
+    padding-top: 25px;
+    border-top: 1px solid;
+  }
+
+  .projectMain .section:has(.sectionPainting) {
+    border-top-color: #E8B4D8;
+  }
+
+  .projectMain .section:has(.sectionMagazine) {
+    border-top-color: #B5B07A;
+  }
+
+  .projectMain .section:has(.sectionCastro) {
+    border-top-color: #8FA8F0;
+  }
+
+  /* Imagen a todo el ancho de su columna, cuadrada */
+  .projectMain .sectionImage {
+    width: 100%;
+  }
+}
