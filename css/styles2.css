@@ -142,6 +142,13 @@ nav a {
   gap:20px;
 }
 
+.sectionItaly{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #5F00AD;
+}
+
 .sectionFoto1{
   display: flex;
   flex-direction: column;
@@ -236,6 +243,13 @@ height: 335px;
   font-size: 15px;
 }
 
+.sectionText1{
+  font-weight: 400;
+  font-size: 22px;
+  padding-bottom: 20px;
+  padding-top: 20px;
+}
+
 .section .sectionPainting {
   display: flex;
   flex-direction: column;
@@ -285,6 +299,12 @@ height: 335px;
   font-weight: 400;
   font-size: 12px;
   line-height: 1.5em;
+}
+.sectionMiniTitle2 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5em;
+  padding-bottom: 20px;
 }
 
 .section .sectionTitle {
@@ -337,4 +357,358 @@ height: 335px;
   font-size: 25px;
   font-weight: 300;
   color: black;
+}
+
+/* ===== ABOUT ===== */
+/* Las medidas con equivalente en styles.css (index) se copian de ahí;
+   indicado en cada regla de qué clase salen. */
+
+.aboutDivider {
+  border: none;
+  border-top: 1px solid #C4C4C4;
+}
+
+/* Sin equivalente en styles.css (colores de la maqueta) */
+.aboutDivider--pink {
+  border-top-color: #E8B4D8;
+}
+
+.aboutDivider--olive {
+  border-top-color: #B5B07A;
+}
+
+.aboutDivider--blue {
+  border-top-color: #8FA8F0;
+}
+
+.aboutDivider--dark {
+  border-top-color: #333333;
+}
+
+/* Igual que .Descripción de styles.css (sin el width/height fijos) */
+.aboutBio {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 30px;
+  margin: 70px 0px 70px 0px;
+  font-style: normal;
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 135%;
+}
+
+/* Sin equivalente en styles.css (lista "Right now I am...") */
+.aboutNow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 0px;
+  border-top: 1px solid #C4C4C4;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.aboutNow--title {
+  padding-bottom: 70px;
+}
+
+.aboutNow--last {
+  padding-bottom: 0px;
+}
+
+/* Paddings de .sectionImage de styles.css (40px arriba, 80px abajo) */
+.aboutNow__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin-top: 40px;
+  margin-bottom: 80px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Igual que .UltimaSeccion de styles.css */
+.aboutMore {
+  border-top: 1px solid #C4C4C4;
+  padding-top: 25px;
+  padding-bottom: 70px;
+}
+
+/* Igual que .Description2 de styles.css */
+.aboutMore__text {
+  padding-bottom: 30px;
+  font-weight: 300;
+  font-size: 25px;
+}
+
+/* Igual que .section .sectionMiniTitle de styles.css */
+.aboutMore__link {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5em;
+}
+
+/* Proyectos: igual que .section de styles.css
+   (anula el margin y gap de .section de este fichero, solo en about) */
+.section.aboutProject {
+  margin: 40px 0px 40px 0px;
+  gap: 0px;
+}
+
+/* Igual que .sectionImage de styles.css */
+.sectionImage.aboutProject__image {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+
+/* =========================================================
+   ABOUT · TABLET: a partir de 768px (mismo breakpoint que styles.css)
+   ========================================================= */
+@media (min-width: 768px) {
+
+  /* Igual que .Descripción de styles.css en tablet */
+  .aboutBio {
+    width: 100%;
+    max-width: 560px;
+    margin: 40px 0px;
+    font-size: 26px;
+  }
+
+  /* Igual que .UltimaSeccion de styles.css en tablet */
+  .aboutMore {
+    padding-top: 60px;
+  }
+
+  /* Igual que .Description2 de styles.css en tablet */
+  .aboutMore__text {
+    max-width: 450px;
+    font-size: 26px;
+  }
+
+  /* Proyectos: texto a la izquierda, imagen a la derecha
+     (igual que ".section article" de styles.css en tablet) */
+  .section.aboutProject {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .aboutProject > div {
+    flex: 1;
+  }
+
+  /* Igual que .sectionImage de styles.css en tablet */
+  .sectionImage.aboutProject__image {
+    width: 40%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    padding: 0px;
+  }
+
+  /* Igual que .sectionTitle de styles.css en tablet */
+  .aboutProject .sectionTitle {
+    font-size: 26px;
+  }
+}
+
+
+/* =========================================================
+   ABOUT · PC: a partir de 1024px (mismo breakpoint que styles.css)
+   ========================================================= */
+@media (min-width: 1024px) {
+
+  /* Rejilla de 6 columnas para poder hacer 2 columnas (lista)
+     y 3 columnas (proyectos) sin cambiar el HTML */
+  .aboutMain {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 40px;
+  }
+
+  /* Por defecto todo ocupa el ancho completo */
+  .aboutMain > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Tamaño de .Descripción de styles.css en PC,
+     pero a todo el ancho como en la maqueta */
+  .aboutBio {
+    max-width: none;
+    margin: 60px 0px 120px 0px;
+    font-size: 32px;
+  }
+
+  /* "Right now I am..." a la izquierda, ocupando el alto de las 4 filas */
+  .aboutMain > .aboutNow--title {
+    grid-column: 1 / 4;
+    grid-row: span 4;
+    align-self: start;
+  }
+
+  /* Las filas y la foto a la derecha */
+  .aboutMain > .aboutNow:not(.aboutNow--title) {
+    grid-column: 4 / -1;
+  }
+
+  /* Tamaño de .Description2 de styles.css en PC, a todo el ancho */
+  .aboutMore {
+    padding-top: 25px;
+  }
+
+  .aboutMore__text {
+    max-width: none;
+    font-size: 30px;
+  }
+
+  /* Proyectos en 3 columnas: cada uno ocupa 2 de las 6.
+     display flex + flex 1 en el article hacen que las 3 columnas
+     tengan el mismo alto, para que las fotos queden alineadas */
+  .aboutMain > section {
+    grid-column: span 2;
+    display: flex;
+  }
+
+  .aboutMain > section > .aboutProject {
+    flex: 1;
+  }
+
+  .aboutMain > .aboutMore {
+    grid-column: 1 / -1;
+  }
+
+  /* Las líneas de color pasan a ser el borde de cada columna */
+  .aboutDivider--pink,
+  .aboutDivider--olive,
+  .aboutDivider--blue {
+    display: none;
+  }
+
+  .section.aboutProject {
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 0px;
+    padding-top: 25px;
+    border-top: 1px solid;
+  }
+
+  .section.aboutProject--pink {
+    border-top-color: #E8B4D8;
+  }
+
+  .section.aboutProject--olive {
+    border-top-color: #B5B07A;
+  }
+
+  .section.aboutProject--blue {
+    border-top-color: #8FA8F0;
+  }
+
+  /* Imagen debajo del texto, a todo el ancho de su columna */
+  .sectionImage.aboutProject__image {
+    width: 100%;
+  }
+
+  /* Igual que .sectionTitle de styles.css en PC */
+  .aboutProject .sectionTitle {
+    font-size: 34px;
+  }
+}
+
+
+/* =========================================================
+   HEADER, FOOTER Y BODY RESPONSIVE
+   (copiado tal cual de styles.css)
+   ========================================================= */
+@media (min-width: 768px) {
+
+  body {
+    padding: 30px 40px 65px 40px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .header .profile {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+  }
+
+  .profile__image {
+    order: -1;
+    margin-left: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .header .profile__name {
+    width: auto;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  .header .nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    height: auto;
+  }
+
+  .nav__home,
+  .nav__about,
+  .nav__contact{
+    font-size: 13px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footerNav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+
+  .footer a {
+    text-decoration: underline;
+  }
+
+  .footerEmail,
+  .footerBehance,
+  .footerLinkedIn {
+    font-size: 24px;
+  }
+
+  .copyrightText {
+    font-size: 25px;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  /* Contenido centrado y con ancho máximo */
+  body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 60px 80px 60px;
+  }
+
+  .footerEmail,
+  .footerBehance,
+  .footerLinkedIn {
+    font-size: 32px;
+  }
+
+  .copyrightText {
+    font-size: 25px;
+  }
 }
