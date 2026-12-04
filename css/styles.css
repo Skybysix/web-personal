@@ -465,3 +465,17 @@ list-style: none;
     font-size: 22px;
   }
 }
+
+/* Las imágenes nunca más anchas que la pantalla
+   (si no, el móvil reduce toda la página y las letras se ven más pequeñas) */
+.sectionImage {
+  max-width: 100%;
+  height: auto;
+}
+
+/* El nombre del header no puede medir 400px en móvil:
+   se sale de la pantalla y deja una franja blanca a la derecha */
+.header .profile__name {
+  width: auto;
+  white-space: nowrap;
+}
