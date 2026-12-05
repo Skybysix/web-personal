@@ -121,6 +121,12 @@ nav a {
   color: purple;
 }
 
+/* Hover de Home, About y Contact: se subrayan con su color */
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .header .nav ul {
   display: flex;
   flex-direction: column;
@@ -321,6 +327,31 @@ height: 335px;
   width: 60px;
 }
 
+/* Hover de los botones Explore: se rellenan con su color y el texto pasa a blanco */
+.button1,
+.button2,
+.button3,
+.button5 {
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button2:hover {
+  background-color: darkviolet;
+  color: white;
+}
+
+.button1:hover,
+.button3:hover {
+  background-color: #6E660A;
+  color: white;
+}
+
+.button5:hover {
+  background-color: blue;
+  color: white;
+}
+
 .sectionImage {
   padding-top: 60px;
   padding-bottom: 60px;
@@ -359,9 +390,17 @@ height: 335px;
   color: black;
 }
 
-/* ===== ABOUT ===== */
-/* Las medidas con equivalente en styles.css (index) se copian de ahí;
-   indicado en cada regla de qué clase salen. */
+/* Hover de Email, Behance y LinkedIn: se desplazan un poco a la derecha
+   y se aclaran ligeramente */
+.footer a {
+  display: inline-block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer a:hover {
+  transform: translateX(8px);
+  opacity: 0.6;
+}
 
 .aboutDivider {
   border: none;
@@ -385,7 +424,6 @@ height: 335px;
   border-top-color: #333333;
 }
 
-/* Igual que .Descripción de styles.css (sin el width/height fijos) */
 .aboutBio {
   display: flex;
   flex-direction: column;
@@ -398,7 +436,6 @@ height: 335px;
   line-height: 135%;
 }
 
-/* Sin equivalente en styles.css (lista "Right now I am...") */
 .aboutNow {
   display: flex;
   flex-direction: row;
@@ -419,7 +456,6 @@ height: 335px;
   padding-bottom: 0px;
 }
 
-/* Paddings de .sectionImage de styles.css (40px arriba, 80px abajo) */
 .aboutNow__image {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -429,35 +465,34 @@ height: 335px;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.35);
 }
 
-/* Igual que .UltimaSeccion de styles.css */
 .aboutMore {
   border-top: 1px solid #C4C4C4;
   padding-top: 25px;
   padding-bottom: 70px;
 }
 
-/* Igual que .Description2 de styles.css */
 .aboutMore__text {
   padding-bottom: 30px;
   font-weight: 300;
   font-size: 25px;
 }
 
-/* Igual que .section .sectionMiniTitle de styles.css */
 .aboutMore__link {
   font-weight: 400;
   font-size: 12px;
   line-height: 1.5em;
 }
 
-/* Proyectos: igual que .section de styles.css
-   (anula el margin y gap de .section de este fichero, solo en about) */
+.aboutMore__link a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .section.aboutProject {
   margin: 40px 0px 40px 0px;
   gap: 0px;
 }
 
-/* Igual que .sectionImage de styles.css */
 .sectionImage.aboutProject__image {
   padding-top: 40px;
   padding-bottom: 80px;
@@ -469,7 +504,6 @@ height: 335px;
    ========================================================= */
 @media (min-width: 768px) {
 
-  /* Igual que .Descripción de styles.css en tablet */
   .aboutBio {
     width: 100%;
     max-width: 560px;
@@ -477,19 +511,15 @@ height: 335px;
     font-size: 26px;
   }
 
-  /* Igual que .UltimaSeccion de styles.css en tablet */
   .aboutMore {
     padding-top: 60px;
   }
 
-  /* Igual que .Description2 de styles.css en tablet */
   .aboutMore__text {
     max-width: 450px;
     font-size: 26px;
   }
 
-  /* Proyectos: texto a la izquierda, imagen a la derecha
-     (igual que ".section article" de styles.css en tablet) */
   .section.aboutProject {
     flex-direction: row;
     justify-content: space-between;
@@ -501,7 +531,6 @@ height: 335px;
     flex: 1;
   }
 
-  /* Igual que .sectionImage de styles.css en tablet */
   .sectionImage.aboutProject__image {
     width: 40%;
     height: auto;
@@ -510,7 +539,6 @@ height: 335px;
     padding: 0px;
   }
 
-  /* Igual que .sectionTitle de styles.css en tablet */
   .aboutProject .sectionTitle {
     font-size: 26px;
   }
@@ -522,40 +550,32 @@ height: 335px;
    ========================================================= */
 @media (min-width: 1024px) {
 
-  /* Rejilla de 6 columnas para poder hacer 2 columnas (lista)
-     y 3 columnas (proyectos) sin cambiar el HTML */
   .aboutMain {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     column-gap: 40px;
   }
 
-  /* Por defecto todo ocupa el ancho completo */
   .aboutMain > * {
     grid-column: 1 / -1;
   }
 
-  /* Tamaño de .Descripción de styles.css en PC,
-     pero a todo el ancho como en la maqueta */
   .aboutBio {
     max-width: none;
     margin: 60px 0px 120px 0px;
     font-size: 32px;
   }
 
-  /* "Right now I am..." a la izquierda, ocupando el alto de las 4 filas */
   .aboutMain > .aboutNow--title {
     grid-column: 1 / 4;
     grid-row: span 4;
     align-self: start;
   }
 
-  /* Las filas y la foto a la derecha */
   .aboutMain > .aboutNow:not(.aboutNow--title) {
     grid-column: 4 / -1;
   }
 
-  /* Tamaño de .Description2 de styles.css en PC, a todo el ancho */
   .aboutMore {
     padding-top: 25px;
   }
@@ -565,9 +585,6 @@ height: 335px;
     font-size: 30px;
   }
 
-  /* Proyectos en 3 columnas: cada uno ocupa 2 de las 6.
-     display flex + flex 1 en el article hacen que las 3 columnas
-     tengan el mismo alto, para que las fotos queden alineadas */
   .aboutMain > section {
     grid-column: span 2;
     display: flex;
@@ -581,7 +598,6 @@ height: 335px;
     grid-column: 1 / -1;
   }
 
-  /* Las líneas de color pasan a ser el borde de cada columna */
   .aboutDivider--pink,
   .aboutDivider--olive,
   .aboutDivider--blue {
@@ -608,12 +624,10 @@ height: 335px;
     border-top-color: #8FA8F0;
   }
 
-  /* Imagen debajo del texto, a todo el ancho de su columna */
   .sectionImage.aboutProject__image {
     width: 100%;
   }
 
-  /* Igual que .sectionTitle de styles.css en PC */
   .aboutProject .sectionTitle {
     font-size: 34px;
   }
@@ -630,7 +644,6 @@ height: 335px;
     padding: 30px 40px 65px 40px;
   }
 
-  /* ---------- HEADER ---------- */
   .header {
     align-items: center;
     margin-bottom: 40px;
@@ -670,7 +683,6 @@ height: 335px;
     font-size: 13px;
   }
 
-  /* ---------- FOOTER ---------- */
   .footerNav {
     flex-direction: row;
     justify-content: space-between;
@@ -695,7 +707,6 @@ height: 335px;
 
 @media (min-width: 1024px) {
 
-  /* Contenido centrado y con ancho máximo */
   body {
     max-width: 1280px;
     margin: 0 auto;
@@ -713,16 +724,11 @@ height: 335px;
   }
 }
 
-
-/* Las imágenes nunca más anchas que la pantalla
-   (si no, el móvil reduce toda la página y las letras se ven más pequeñas) */
 .sectionImage {
   max-width: 100%;
   height: auto;
 }
 
-/* El nombre del header no puede medir 400px en móvil:
-   se sale de la pantalla y deja una franja blanca a la derecha */
 .header .profile__name {
   width: auto;
   white-space: nowrap;
@@ -736,7 +742,6 @@ height: 335px;
    ========================================================= */
 @media (min-width: 768px) {
 
-  /* Textos a todo el ancho (quita el margen derecho de 100px) */
   .projectMain .section {
     margin-right: 0px;
   }
@@ -752,7 +757,6 @@ height: 335px;
     width: 335px;
   }
 
-  /* Foto 1: centrada, con el pie centrado */
   .projectMain .sectionFoto1 {
     align-items: center;
   }
@@ -761,7 +765,6 @@ height: 335px;
     text-align: center;
   }
 
-  /* Foto 3: a la derecha; el texto largo de debajo vuelve a la izquierda */
   .projectMain .sectionFoto3 {
     align-items: flex-end;
   }
@@ -770,15 +773,10 @@ height: 335px;
     align-self: stretch;
   }
 
-  /* Foto 5: centrada */
   .projectMain .sectionFoto5 {
     align-items: center;
   }
 
-  /* Fotos 2, 4 y 6 ya están a la izquierda */
-
-  /* Proyectos: texto a la izquierda, imagen a la derecha
-     (igual que el index en tablet) */
   .projectMain .section:has(> .sectionImage) {
     flex-direction: row;
     justify-content: space-between;
@@ -806,10 +804,6 @@ height: 335px;
    No cambia tamaños de letra, solo posiciones y tamaño de fotos.
    ========================================================= */
 @media (min-width: 1024px) {
-
-  /* ---------- FOTOS DE ITALIA ----------
-     Cada foto ocupa un % del ancho y su pie de foto el mismo %,
-     para que quede alineado debajo. La altura se adapta sola. */
   .projectMain .Foto1,
   .projectMain .Foto2,
   .projectMain .Foto3,
@@ -819,25 +813,21 @@ height: 335px;
     height: auto;
   }
 
-  /* Foto 1: centrada */
   .projectMain .Foto1,
   .projectMain .sectionFoto1 > p:first-of-type {
     width: 60%;
   }
 
-  /* Foto 2: a la izquierda */
   .projectMain .Foto2,
   .projectMain .sectionFoto2 > p:first-of-type {
     width: 75%;
   }
 
-  /* Foto 3: a la derecha */
   .projectMain .Foto3,
   .projectMain .sectionFoto3 > p:first-of-type {
     width: 83%;
   }
 
-  /* Foto 4 y 6: a todo el ancho */
   .projectMain .Foto4,
   .projectMain .sectionFoto4 > p:first-of-type,
   .projectMain .Foto6,
@@ -845,15 +835,11 @@ height: 335px;
     width: 100%;
   }
 
-  /* Foto 5: centrada */
   .projectMain .Foto5,
   .projectMain .sectionFoto5 > p:first-of-type {
     width: 78%;
   }
 
-  /* ---------- PROYECTOS EN 3 COLUMNAS ----------
-     El main pasa a ser una rejilla de 3 columnas:
-     todo ocupa el ancho completo menos los 3 proyectos */
   .projectMain {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -864,8 +850,6 @@ height: 335px;
     grid-column: 1 / -1;
   }
 
-  /* Cada proyecto ocupa 1 columna; display flex + flex 1
-     hacen que las 3 tengan el mismo alto */
   .projectMain > section:has(.sectionImage) {
     grid-column: span 1;
     display: flex;
@@ -875,14 +859,11 @@ height: 335px;
     flex: 1;
   }
 
-  /* Se ocultan las líneas grises entre "More projects" y los proyectos:
-     las sustituye la línea de color de cada columna */
   .projectMain > section:has(.sectionMiniTitle2) + hr,
   .projectMain > section:has(.sectionImage) + hr {
     display: none;
   }
 
-  /* Texto arriba, imagen debajo, con línea de color encima */
   .projectMain .section:has(> .sectionImage) {
     flex-direction: column;
     gap: 30px;
@@ -903,7 +884,6 @@ height: 335px;
     border-top-color: #8FA8F0;
   }
 
-  /* Imagen a todo el ancho de su columna, cuadrada */
   .projectMain .sectionImage {
     width: 100%;
   }
