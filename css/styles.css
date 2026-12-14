@@ -121,6 +121,12 @@ nav a {
   color: purple;
 }
 
+/* Hover de Home, About y Contact: se subrayan con su color */
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .header .nav ul {
   display: flex;
   flex-direction: column;
@@ -232,6 +238,36 @@ nav a {
   color: blue;
 }
 
+.button1,
+.button2,
+.button3,
+.button4,
+.button5 {
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button1:hover,
+.button5:hover {
+  background-color: blue;
+  color: white;
+}
+
+.button2:hover {
+  background-color: darkviolet;
+  color: white;
+}
+
+.button3:hover {
+  background-color: #6E660A;
+  color: white;
+}
+
+.button4:hover {
+  background-color: #5F00AD;
+  color: white;
+}
+
 .section .sectionMiniTitle {
   font-weight: 400;
   font-size: 12px;
@@ -304,6 +340,15 @@ list-style: none;
   color: black;
 }
 
+.footer a {
+  display: inline-block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer a:hover {
+  transform: translateX(8px);
+  opacity: 0.6;
+}
 
 
 /* =========================================================
@@ -315,7 +360,6 @@ list-style: none;
     padding: 30px 40px 65px 40px;
   }
 
-  /* ---------- HEADER ---------- */
   .header {
     align-items: center;
     margin-bottom: 40px;
@@ -355,7 +399,6 @@ list-style: none;
     font-size: 13px;
   }
 
-  /* ---------- DESCRIPCIÓN PRINCIPAL ---------- */
   .Descripción {
     width: 100%;
     max-width: 560px;
@@ -364,7 +407,6 @@ list-style: none;
     font-size: 26px;
   }
 
-  /* ---------- PROYECTOS: texto a la izquierda, imagen a la derecha ---------- */
   .section article {
     display: flex;
     flex-direction: row;
@@ -398,7 +440,6 @@ list-style: none;
     font-size: 26px;
   }
 
-  /* ---------- FOOTER ---------- */
   .footerNav {
     flex-direction: row;
     justify-content: space-between;
@@ -428,7 +469,6 @@ list-style: none;
    ========================================================= */
 @media (min-width: 1024px) {
 
-  /* Contenido centrado y con ancho máximo */
   body {
     max-width: 1280px;
     margin: 0 auto;
@@ -441,7 +481,6 @@ list-style: none;
     font-size: 32px;
   }
 
-  /* Imágenes más grandes, casi la mitad del ancho */
   .sectionImage {
     width: 48%;
   }
@@ -466,15 +505,11 @@ list-style: none;
   }
 }
 
-/* Las imágenes nunca más anchas que la pantalla
-   (si no, el móvil reduce toda la página y las letras se ven más pequeñas) */
 .sectionImage {
   max-width: 100%;
   height: auto;
 }
 
-/* El nombre del header no puede medir 400px en móvil:
-   se sale de la pantalla y deja una franja blanca a la derecha */
 .header .profile__name {
   width: auto;
   white-space: nowrap;
